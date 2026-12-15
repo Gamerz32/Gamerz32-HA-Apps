@@ -1,5 +1,5 @@
 name: "eero Dashboard"
-version: "1.6.6"
+version: "1.7.1"
 slug: "eero_dashboard"
 description: "eero mesh dashboard shown in the Home Assistant sidebar."
 url: "https://github.com/Gamerz32/Dashboard_EERO-HA"
@@ -33,10 +33,14 @@ options:
   mqtt_ha_discovery_prefix: "homeassistant"
   mqtt_discovery_enabled: true
   mqtt_publish_interval: 30
+  mqtt_live_interval: 0
+  public_ip_lookup: true
+  custom_dns_servers: ""
+  custom_dns_domains: ""
 schema:
   eero_user_token: password
   eero_network_id: str
-  dashboard_lang: str
+  dashboard_lang: "list(en|it|fr|es|de|nl|pt|pl|el)"
   poll_interval: int
   tz: str
   require_local_auth: bool
@@ -51,3 +55,7 @@ schema:
   mqtt_ha_discovery_prefix: str
   mqtt_discovery_enabled: bool
   mqtt_publish_interval: int
+  mqtt_live_interval: int
+  public_ip_lookup: bool
+  custom_dns_servers: str
+  custom_dns_domains: str

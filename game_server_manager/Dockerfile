@@ -2,14 +2,17 @@
 FROM python:3.12-slim AS builder
 
 ARG SOURCE_REPOSITORY=https://github.com/Gamerz32/Game-Server-Manager-HA.git
-ARG SOURCE_REF=main
+ARG SOURCE_COMMIT=6697d48aa73e5e4e3180e878bceca1f41b3c4bc0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /source
-RUN git clone --depth 1 --branch "$SOURCE_REF" "$SOURCE_REPOSITORY" .
+RUN git init . \
+    && git remote add origin "$SOURCE_REPOSITORY" \
+    && git fetch --depth 1 origin "$SOURCE_COMMIT" \
+    && git checkout --detach FETCH_HEAD
 
 RUN python -m pip install --no-cache-dir --prefix=/install -r requirements.txt
 

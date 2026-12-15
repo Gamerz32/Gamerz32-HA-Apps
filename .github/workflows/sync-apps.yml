@@ -1,0 +1,73 @@
+name: Auto-sync Home Assistant Apps
+
+on:
+  schedule:
+    # Check upstream app repositories every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-apps
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check and sync app versions
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_apps.py
+
+      - name: Run eero Dashboard launcher tests
+        if: steps.sync.outputs.updated == 'true'
+        run: python -m unittest discover -s eero_dashboard/tests -v
+
+      - name: Open or update pull request with synced versions
+        if: steps.sync.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_SUMMARY: ${{ steps.sync.outputs.summary }}
+        run: |
+          BRANCH="auto-sync/apps"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add eero_dashboard game_server_manager
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
+          fi
+          git commit -m "Auto-sync: ${SYNC_SUMMARY}"
+          git push --force-with-lease origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // ""')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" \
+              --title "Auto-sync: ${SYNC_SUMMARY}" \
+              --body "Automatically synced upstream Home Assistant app updates: ${SYNC_SUMMARY}."
+            PR_NUM="$EXISTING_PR"
+          else
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Auto-sync: ${SYNC_SUMMARY}" \
+              --body "Automatically synced upstream Home Assistant app updates: ${SYNC_SUMMARY}.")
+            PR_NUM="${PR_URL##*/}"
+          fi
+
+          # Auto-merge if enabled in repository settings; otherwise leave the PR ready to merge.
+          gh pr merge "$PR_NUM" --auto --squash || true
