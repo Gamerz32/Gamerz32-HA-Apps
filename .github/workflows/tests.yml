@@ -42,19 +42,21 @@ jobs:
         run: node --check manager_source/manager/static/app.js
 
       - name: Build Game Server Manager app image
-        run: >-
-          docker build
-          --build-arg APP_VERSION=3.0.4
-          --build-arg BUILD_VERSION=3.0.4
-          --build-arg BUILD_ARCH=amd64
-          --tag game-server-manager:test
-          game_server_manager
+        run: |
+          GSM_VERSION=$(grep -E '^version:' game_server_manager/config.yaml | sed -E 's/^version:\s*["'\'']?([^"'\'']+)["'\'']?/\1/')
+          docker build \
+            --build-arg APP_VERSION="$GSM_VERSION" \
+            --build-arg BUILD_VERSION="$GSM_VERSION" \
+            --build-arg BUILD_ARCH=amd64 \
+            --tag game-server-manager:test \
+            game_server_manager
 
       - name: Build eero Dashboard app image
-        run: >-
-          docker build
-          --build-arg APP_VERSION=1.6.3
-          --build-arg BUILD_VERSION=1.6.3
-          --build-arg BUILD_ARCH=amd64
-          --tag eero-dashboard:test
-          eero_dashboard
+        run: |
+          EERO_VERSION=$(grep -E '^version:' eero_dashboard/config.yaml | sed -E 's/^version:\s*["'\'']?([^"'\'']+)["'\'']?/\1/')
+          docker build \
+            --build-arg APP_VERSION="$EERO_VERSION" \
+            --build-arg BUILD_VERSION="$EERO_VERSION" \
+            --build-arg BUILD_ARCH=amd64 \
+            --tag eero-dashboard:test \
+            eero_dashboard

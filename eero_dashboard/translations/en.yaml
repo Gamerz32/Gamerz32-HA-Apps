@@ -7,7 +7,7 @@ configuration:
     description: Optional network ID for accounts that need to select a specific network.
   dashboard_lang:
     name: Dashboard language
-    description: Language used by the dashboard (en or it).
+    description: Default language used by the dashboard (en, it, fr, es, de, nl, pt, pl, or el).
   poll_interval:
     name: Poll interval
     description: Seconds between dashboard telemetry polls.
@@ -50,3 +50,15 @@ configuration:
   mqtt_publish_interval:
     name: MQTT publish interval
     description: Seconds between MQTT telemetry updates.
+  mqtt_live_interval:
+    name: MQTT live WAN interval
+    description: High-frequency live WAN telemetry interval in seconds (0 disables and uses the standard MQTT publish interval).
+  public_ip_lookup:
+    name: Public WAN IP lookup
+    description: Look up the real public IP over HTTPS when eero reports a private WAN IP (Double NAT / CGNAT).
+  custom_dns_servers:
+    name: Custom DNS servers
+    description: Optional comma-separated custom DNS servers for local hostname resolution (for example 192.168.4.13).
+  custom_dns_domains:
+    name: Split-DNS domain rules
+    description: Optional domain-specific DNS routing rules (for example *.home.lan=192.168.4.13).

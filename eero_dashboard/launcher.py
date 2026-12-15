@@ -39,6 +39,10 @@ OPTION_ENVIRONMENT = {
     "mqtt_ha_discovery_prefix": "MQTT_HA_DISCOVERY_PREFIX",
     "mqtt_discovery_enabled": "MQTT_DISCOVERY_ENABLED",
     "mqtt_publish_interval": "MQTT_PUBLISH_INTERVAL",
+    "mqtt_live_interval": "MQTT_LIVE_INTERVAL",
+    "public_ip_lookup": "PUBLIC_IP_LOOKUP",
+    "custom_dns_servers": "CUSTOM_DNS_SERVERS",
+    "custom_dns_domains": "CUSTOM_DNS_DOMAINS",
 }
 
 BOOLEAN_OPTIONS = {
@@ -47,6 +51,7 @@ BOOLEAN_OPTIONS = {
     "require_local_auth",
     "mqtt_enabled",
     "mqtt_discovery_enabled",
+    "public_ip_lookup",
 }
 
 

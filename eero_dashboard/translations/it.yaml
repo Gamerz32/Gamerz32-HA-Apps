@@ -7,7 +7,7 @@ configuration:
     description: ID rete opzionale per gli account che devono selezionare una rete specifica.
   dashboard_lang:
     name: Lingua dashboard
-    description: Lingua utilizzata dalla dashboard (en oppure it).
+    description: Lingua predefinita utilizzata dalla dashboard (en, it, fr, es, de, nl, pt, pl oppure el).
   poll_interval:
     name: Intervallo di polling
     description: Secondi tra gli aggiornamenti dei dati della dashboard.
@@ -50,3 +50,15 @@ configuration:
   mqtt_publish_interval:
     name: Intervallo pubblicazione MQTT
     description: Secondi tra gli aggiornamenti MQTT.
+  mqtt_live_interval:
+    name: Intervallo MQTT live WAN
+    description: Intervallo ad alta frequenza in secondi per la telemetria WAN live (0 disattiva e usa l'intervallo MQTT standard).
+  public_ip_lookup:
+    name: Rilevamento IP WAN pubblico
+    description: Rileva l'IP pubblico reale via HTTPS quando eero riporta un IP WAN privato (Double NAT / CGNAT).
+  custom_dns_servers:
+    name: Server DNS personalizzati
+    description: Server DNS personalizzati opzionali separati da virgola per la risoluzione locale (es. 192.168.4.13).
+  custom_dns_domains:
+    name: Regole Split-DNS per domini
+    description: Regole opzionali di routing DNS per dominio (es. *.casa.lan=192.168.4.13).
