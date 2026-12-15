@@ -11,7 +11,7 @@ Manage Minecraft Java, Bedrock, and cross-play servers from a Home Assistant sid
 - **Application source:** [Game-Server-Manager-HA](https://github.com/Gamerz32/Game-Server-Manager-HA)
 - **Home Assistant app:** [game_server_manager](https://github.com/Gamerz32/Gamerz32-HA-Apps/tree/main/game_server_manager)
 - **Setup and feature guide:** [game_server_manager/README.md](https://github.com/Gamerz32/Gamerz32-HA-Apps/blob/main/game_server_manager/README.md)
-- Supports amd64 and aarch64. The Lenovo ThinkCentre M720q uses amd64.
+- Supports both amd64 and aarch64.
 
 The app uses the Docker API to create and manage game-server containers. Home Assistant requires Docker API access for the app, and Protection mode must be turned off. This grants the app control over host containers; review the setup guide before enabling it. See the [Game Server Manager security policy](https://github.com/Gamerz32/Game-Server-Manager-HA/blob/main/SECURITY.md) for private vulnerability reporting.
 
