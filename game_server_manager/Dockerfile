@@ -2,7 +2,7 @@
 FROM python:3.12-slim AS builder
 
 ARG SOURCE_REPOSITORY=https://github.com/Gamerz32/Game-Server-Manager-HA.git
-ARG SOURCE_COMMIT=6697d48aa73e5e4e3180e878bceca1f41b3c4bc0
+ARG SOURCE_COMMIT=5ae1d09537f88c6868ee68229e91f480c529e0eb
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates \
@@ -18,7 +18,7 @@ RUN python -m pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 FROM python:3.12-slim
 
-ARG APP_VERSION=3.0.4
+ARG APP_VERSION=3.0.5
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 
@@ -28,6 +28,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 LABEL io.hass.version="$BUILD_VERSION" \
       io.hass.type="app" \
       io.hass.arch="$BUILD_ARCH"
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl openssl unzip \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY --from=builder /install/ /usr/local/

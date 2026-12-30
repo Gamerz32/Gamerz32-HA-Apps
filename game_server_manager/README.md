@@ -1,6 +1,6 @@
 # Game Server Manager
 
-Manage dedicated game servers from a Home Assistant ingress dashboard. Minecraft Java, Bedrock, and Java/Bedrock cross-play are available now. Worms Armageddon appears in the game picker as WIP and is unavailable. Minecraft Java servers use <code>itzg/minecraft-server</code>; Bedrock Dedicated Servers use <code>itzg/minecraft-bedrock-server</code>. Each Minecraft server has its own persistent world directory.
+Manage dedicated game servers from a Home Assistant ingress dashboard. Minecraft Java, Bedrock, and Java/Bedrock cross-play are available now. Worms Armageddon appears in the game picker as WIP and is unavailable. Every game server runs in its own isolated container using this Home Assistant app's own Docker image (avoiding Home Assistant Supervisor's unsupported software warning for external container images), downloading and caching each game's runtime on demand under <code>/share/game_server_manager/runtimes/</code>. Each server has its own persistent world directory.
 
 ## Editable source and app updates
 
@@ -16,7 +16,7 @@ Home Assistant needs internet access to GitHub and Python package indexes for an
 - Use the Types, Mods, Plugins, and Add-ons tabs to select software, browse Modrinth, CurseForge, or Hangar content, and manage compatible mods, plugins, or Bedrock add-ons. Paper cross-play servers default to Hangar for plugins; other Java servers default to Modrinth, with CurseForge and Hangar available where supported. Tabs remain visible and are disabled when they do not apply to the selected server type.
 - Use **Force exit** when a server is stuck booting or restarting, or when an operation is blocking normal controls. It cancels queued jobs, disables automatic container restarts, and removes the container immediately while preserving the server files in `/share`. Older operations cannot start it again until you choose **Start**.
 - Browse Bedrock add-ons from CurseForge or upload a local <code>.mcaddon</code>/<code>.mcpack</code> file. Add-ons are enabled for the current Bedrock world and the server restarts to apply changes.
-- Use the built-in console to view live logs and send commands. Java uses private RCON; Bedrock uses the upstream image's <code>send-command</code> helper.
+- Use the built-in console to view live logs and send commands. Java uses private RCON; Bedrock uses the add-on runtime's local console bridge.
 - Set world name, seed, game mode, difficulty, player limit, and access controls before creating the server.
 - Edit world settings and player permissions in Settings. Add operators, configure optional allow-lists, and set Java operator levels or Bedrock player permission groups. Java also supports an optional blacklist; vanilla Bedrock Dedicated Server has no native ban list, so use its allow-list instead.
 - Reset a world from Settings to regenerate it with the saved world name, seed, and generation settings. This permanently deletes that server's existing world files.
@@ -28,10 +28,10 @@ Java servers can enable these policies in Settings. They are off by default and 
 
 - **Auto-pause** checks player activity through RCON and gracefully shuts down an empty server after the chosen number of minutes, saving the world and freeing its memory and CPU. The gateway starts it again on a login attempt; the player may need to reconnect once it is ready.
 - **Auto-stop** removes the stopped child container after the chosen number of empty days while keeping its world files. The gateway recreates the container when a player tries to connect.
-- **Auto-update** checks selected Minecraft versions, Modrinth and CurseForge pack/mod versions, and the <code>itzg/minecraft-server</code> image every four hours. If updates are available, it waits until the configured idle period has passed, then restarts and updates the server.
+- **Auto-update** checks selected Minecraft versions, Modrinth and CurseForge pack/mod versions, and add-on runtime updates every four hours. If updates are available, it waits until the configured idle period has passed, then restarts and updates the server.
 - **Update now** runs an update immediately. The public port stays open during the update and new logins receive the Minecraft disconnect reason <code>The Server is Updating, Please Wait</code>.
 
-Java player counts and the Java console use RCON, which the manager enables privately inside each Java container. RCON is not published to the host. Bedrock commands use the container's local <code>send-command</code> helper.
+Java player counts and the Java console use RCON, which the manager enables privately inside each Java container. RCON is not published to the host. Bedrock commands use the runtime's local console socket inside the container.
 
 ## Networking and Docker access
 
